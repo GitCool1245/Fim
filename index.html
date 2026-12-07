@@ -1,12 +1,150 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>My Website</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  #txt {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #ff9e1b;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.14s ease, opacity 0.14s ease;
+  }
+  #txt:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+  #txt:active {
+    transform: scale(0.96);
+  }
+</style>
 </head>
 <body>
-  <h1>Get Gaming Help!</h1>
-  <p>Soon there will be ways to reach me and I need physical payment</p>
+  <span id="txt">Get Gaming Help!</span>
+
+  <script>
+    (function () {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      var ctx = null;
+
+      document.getElementById("txt").addEventListener("mousedown", function () {
+        if (!ctx) ctx = new AudioCtx();
+        if (ctx.state === "suspended") ctx.resume();
+
+        var now = ctx.currentTime;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(1100, now);
+        osc.frequency.exponentialRampToValueAtTime(180, now + 0.035);
+
+        gain.gain.setValueAtTime(0.35, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.04);
+      });
+    })();
+  </script>
+</body>
+</html>
+ <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  #txt {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+    color: #ff9e1b;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.14s ease, opacity 0.14s ease;
+  }
+  #txt:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+  #txt:active {
+    transform: scale(0.96);
+  }
+</style>
+</head>
+<body>
+  <span id="txt">Soon there will be ways to reach me and I need physical payment</span>
+
+  <script>
+    (function () {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      var ctx = null;
+
+      document.getElementById("txt").addEventListener("mousedown", function () {
+        if (!ctx) ctx = new AudioCtx();
+        if (ctx.state === "suspended") ctx.resume();
+
+        var now = ctx.currentTime;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(1100, now);
+        osc.frequency.exponentialRampToValueAtTime(180, now + 0.035);
+
+        gain.gain.setValueAtTime(0.35, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.04);
+      });
+    })();
+  </script>
 </body>
 </html>
